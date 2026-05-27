@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        justify-content: center;
+        align-items: center;
+        margin-top: 48px;
+      "
+    >
+      <div>
+        <input id="update-input" type="text" />
+        <button id="update-btn">Update Status</button>
+      </div>
+
+      <div>
+        <button id="fetch-btn">Get Status</button>
+      </div>
+
+      <div>
+        <h3>Status Responses</h3>
+        <div id="responses"></div>
+      </div>
+    </div>
+
+    <script>
+      const statusInput = document.getElementById("update-input");
+      const updateBtn = document.getElementById("update-btn");
+      const getStatusBtn = document.getElementById("fetch-btn");
+      const container = document.getElementById("responses");
+
+      updateBtn.addEventListener("click", async () => {
+        const status = statusInput.value;
+        await fetch(`http://localhost:8080/poll/${status}`, { method: "POST" });
+        statusInput.value = "";
+      });
+
+      getStatusBtn.addEventListener("click", async () => {
+        const response = await fetch("http://localhost:8080/poll");
+        const data = await response.json();
+
+        const div = document.createElement("div");
+        div.innerText = `status: ${data.status}, timestamp: ${new Date(data.timestamp * 1000).toString()}`;
+        container.appendChild(div);
+      });
+    </script>
+  </body>
+</html>
