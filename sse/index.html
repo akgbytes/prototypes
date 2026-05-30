@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Server Sent Events</h1>
+
+    <ul id="events"></>
+
+    <script>
+      const es = new EventSource("http://127.0.0.1:8000/events");
+      const list = document.getElementById("events")
+
+      // es.addEventListener("logs",(e)=>{
+      //   const li = document.createElement("li")
+      //   li.textContent = e.data
+      //   list.appendChild(li)
+      // })
+
+
+      es.onmessage = (e) => {
+      const li = document.createElement("li")
+      li.textContent = e.data
+      list.appendChild(li)
+      };
+
+      es.onerror = (e) => {
+            console.error("SSE error", e);
+       };
+    </script>
+  </body>
+</html>
